@@ -19,7 +19,9 @@
     <div id="codeWrap" hidden>
       <p>Authorization code:</p>
       <code id="code"></code>
-      <p class="muted">This code is temporary and single-use. Return to Heyman Core to complete the connection.</p>
+      <p>State:</p>
+      <code id="state"></code>
+      <p class="muted">The authorization code is temporary and single-use. Return to Heyman Core to complete the connection.</p>
     </div>
     <div id="errorWrap" hidden>
       <p>Authorization was not completed.</p>
@@ -29,10 +31,18 @@
   <script>
     const p=new URLSearchParams(location.search);
     const code=p.get('code');
-    const error=p.get('error')||p.get('error_description');
-    if(code){document.getElementById('code').textContent=code;document.getElementById('codeWrap').hidden=false;}
-    else if(error){document.getElementById('error').textContent=error;document.getElementById('errorWrap').hidden=false;}
-    else{document.getElementById('status').textContent='No authorization code was returned.';}
+    const state=p.get('state')||'';
+    const error=p.get('error_description')||p.get('error');
+    if(code){
+      document.getElementById('code').textContent=code;
+      document.getElementById('state').textContent=state;
+      document.getElementById('codeWrap').hidden=false;
+    } else if(error){
+      document.getElementById('error').textContent=error;
+      document.getElementById('errorWrap').hidden=false;
+    } else {
+      document.getElementById('status').textContent='No authorization code was returned.';
+    }
   </script>
 </body>
 </html>
